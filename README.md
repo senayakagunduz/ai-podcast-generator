@@ -2,7 +2,30 @@
 
 Generate engaging podcast scripts and audio from any topic using AI.
 
-## Setup
+## Deploy to Render (Free)
+
+### 1. Backend (Web Service)
+- Fork/clone this repo
+- Go to [render.com](https://render.com) and sign in with GitHub
+- Click **New +** → **Web Service**
+- Connect your GitHub repo
+- Settings:
+  - **Root Directory**: `backend`
+  - **Build Command**: `pip install -r requirements.txt`
+  - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT`
+  - **Plan**: Free
+
+### 2. Frontend (Static Site)
+- Go to [render.com](https://render.com)
+- Click **New +** → **Static Site**
+- Connect your GitHub repo
+- Settings:
+  - **Root Directory**: `frontend`
+  - **Build Command**: `npm install && npm run build`
+  - **Publish Directory**: `dist`
+- After deploy, note your backend URL and update `vite.config.js` proxy or CORS
+
+## Local Development
 
 ### 1. Install Ollama
 
